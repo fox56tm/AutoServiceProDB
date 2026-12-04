@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoService Pro — UML-диаграмма базы данных (PostgreSQL)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --bg-grid: #dfe4ec;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #d5dce6;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    --shadow-active: 0 8px 28px rgba(37, 99, 235, 0.22);
+
+    --dom-infra: #2563eb;
+    --dom-infra-bg: #eff6ff;
+    --dom-clients: #059669;
+    --dom-clients-bg: #ecfdf5;
+    --dom-inventory: #d97706;
+    --dom-inventory-bg: #fffbeb;
+    --dom-orders: #7c3aed;
+    --dom-orders-bg: #f5f3ff;
+
+    --edge-default: #7b8ba1;
+    --edge-comp: #334155;
+    --edge-active: #2563eb;
+    --badge-pk-bg: #fef3c7;
+    --badge-pk-fg: #92400e;
+    --badge-fk-bg: #dbeafe;
+    --badge-fk-fg: #1d4ed8;
+    --badge-uq-bg: #f3e8ff;
+    --badge-uq-fg: #6b21a8;
+    --badge-gen-bg: #dcfce7;
+    --badge-gen-fg: #166534;
+    --badge-null-bg: #f1f5f9;
+    --badge-null-fg: #64748b;
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --bg-grid: #1e293b;
+    --surface: #1e293b;
+    --surface-2: #162032;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    --shadow-active: 0 10px 30px rgba(96, 165, 250, 0.28);
+
+    --dom-infra: #3b82f6;
+    --dom-infra-bg: #172554;
+    --dom-clients: #10b981;
+    --dom-clients-bg: #064e3b;
+    --dom-inventory: #f59e0b;
+    --dom-inventory-bg: #451a03;
+    --dom-orders: #8b5cf6;
+    --dom-orders-bg: #2e1065;
+
+    --edge-default: #64748b;
+    --edge-comp: #cbd5e1;
+    --edge-active: #60a5fa;
+    --badge-pk-bg: #451a03;
+    --badge-pk-fg: #fcd34d;
+    --badge-fk-bg: #172554;
+    --badge-fk-fg: #93c5fd;
+    --badge-uq-bg: #3b0764;
+    --badge-uq-fg: #d8b4fe;
+    --badge-gen-bg: #052e16;
+    --badge-gen-fg: #86efac;
+    --badge-null-bg: #0f172a;
+    --badge-null-fg: #94a3b8;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn.active {
+    background: var(--surface);
+    border-color: var(--border);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .btn-outline {
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: #2563eb;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Viewport & Canvas */
+  .viewport {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    cursor: grab;
+    background-image: radial-gradient(var(--bg-grid) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+  .viewport.panning { cursor: grabbing; }
+
+  .world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    width: 1850px;
+    height: 1360px;
+  }
+
+  svg#edges-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1850px;
+    height: 1360px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  svg#edges-layer .edge-hit {
+    pointer-events: stroke;
+    cursor: pointer;
+  }
+
+  /* Entity Card */
+  .entity-card {
+    position: absolute;
+    width: 312px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    user-select: none;
+    transition: opacity 0.2s, box-shadow 0.2s, border-color 0.2s;
+    overflow: hidden;
+  }
+  .entity-card.selected {
+    border-color: var(--edge-active);
+    box-shadow: var(--shadow-active);
+    z-index: 20 !important;
+  }
+  .entity-card.related {
+    border-color: var(--edge-active);
+    z-index: 15 !important;
+  }
+  .entity-card.dimmed {
+    opacity: 0.24;
+  }
+
+  .entity-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .entity-card[data-domain="infra"] .entity-header {
+    background: var(--dom-infra-bg);
+    border-top: 3px solid var(--dom-infra);
+  }
+  .entity-card[data-domain="clients"] .entity-header {
+    background: var(--dom-clients-bg);
+    border-top: 3px solid var(--dom-clients);
+  }
+  .entity-card[data-domain="inventory"] .entity-header {
+    background: var(--dom-inventory-bg);
+    border-top: 3px solid var(--dom-inventory);
+  }
+  .entity-card[data-domain="orders"] .entity-header {
+    background: var(--dom-orders-bg);
+    border-top: 3px solid var(--dom-orders);
+  }
+
+  .entity-title-wrap { min-width: 0; }
+  .entity-stereo {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+  .entity-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .entity-count {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .entity-fields {
+    padding: 4px 0;
+  }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    gap: 6px;
+    border-bottom: 1px solid transparent;
+  }
+  .field-row.pk-divider {
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+  }
+  .field-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .field-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .field-name.is-pk { font-weight: 700; }
+  .field-type {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+  .badge-pk { background: var(--badge-pk-bg); color: var(--badge-pk-fg); }
+  .badge-fk { background: var(--badge-fk-bg); color: var(--badge-fk-fg); }
+  .badge-uq { background: var(--badge-uq-bg); color: var(--badge-uq-fg); }
+  .badge-gen { background: var(--badge-gen-bg); color: var(--badge-gen-fg); }
+  .badge-null { background: var(--badge-null-bg); color: var(--badge-null-fg); font-weight: 500; }
+
+  /* Floating Zoom & Legend */
+  .floating-bottom-left {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 40;
+  }
+
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .zoom-bar {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    gap: 2px;
+    box-shadow: var(--shadow);
+    width: fit-content;
+  }
+  .zoom-val {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  /* Side Drawer */
+  .drawer {
+    position: fixed;
+    top: 56px;
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -4px 0 24px rgba(15, 23, 42, 0.08);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .drawer-title {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .drawer-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    flex: 1;
+    font-size: 12.5px;
+  }
+
+  .enum-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .enum-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 12.5px;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .enum-vals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .enum-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--text);
+  }
+
+  .rel-list-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .rel-list-item:hover { border-color: var(--edge-active); }
+  .rel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .rel-meta {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 14px 0 8px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.12s;
+    max-width: 300px;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #93c5fd;
+  }
+
+  @media print {
+    .toolbar, .floating-bottom-left, .drawer, .tooltip { display: none !important; }
+    .viewport { position: static; overflow: visible; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="brand">
+    <span class="brand-title">AutoService Pro — UML (3НФ)</span>
+    <span class="brand-sub">13 таблиц · 6 ENUM · 21 связь</span>
+  </div>
+
+  <div class="controls">
+    <div class="seg-group" id="domain-filters">
+      <button class="btn active" data-domain="all">Все</button>
+      <button class="btn" data-domain="infra"><span class="dot" style="background:var(--dom-infra)"></span>Инфраструктура</button>
+      <button class="btn" data-domain="clients"><span class="dot" style="background:var(--dom-clients)"></span>Клиенты</button>
+      <button class="btn" data-domain="inventory"><span class="dot" style="background:var(--dom-inventory)"></span>Склад</button>
+      <button class="btn" data-domain="orders"><span class="dot" style="background:var(--dom-orders)"></span>Заказы</button>
+    </div>
+
+    <div class="seg-group" id="mode-toggle">
+      <button class="btn active" data-mode="all">Все поля</button>
+      <button class="btn" data-mode="keys">Только ключи</button>
+    </div>
+
+    <button class="btn btn-outline" id="btn-enums">ENUM (6)</button>
+    <button class="btn btn-outline" id="btn-reset">Сброс</button>
+    <button class="btn btn-outline" id="btn-theme">Тема</button>
+    <button class="btn btn-primary" id="btn-export-svg">Экспорт SVG</button>
+  </div>
+</header>
+
+<main class="viewport" id="viewport">
+  <div class="world" id="world">
+    <svg id="edges-layer" width="1850" height="1360" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="nodes-layer"></div>
+  </div>
+</main>
+
+<div class="floating-bottom-left">
+  <div class="zoom-bar">
+    <button class="btn" id="zoom-out" title="Уменьшить">−</button>
+    <span class="zoom-val" id="zoom-val">100%</span>
+    <button class="btn" id="zoom-in" title="Увеличить">+</button>
+    <button class="btn" id="zoom-fit" title="Вписать в экран">Вписать</button>
+  </div>
+  <div class="legend">
+    <span class="legend-item">
+      <svg width="26" height="12"><polygon points="1,6 7,2 13,6 7,10" fill="currentColor"/><line x1="13" y1="6" x2="25" y2="6" stroke="currentColor" stroke-width="1.6"/></svg>
+      Композиция (CASCADE)
+    </span>
+    <span class="legend-item">
+      <svg width="24" height="12"><line x1="1" y1="6" x2="23" y2="6" stroke="currentColor" stroke-width="1.6"/></svg>
+      Ассоциация (RESTRICT / SET NULL)
+    </span>
+    <span class="legend-item">Клик по таблице — фокус связей · Перетаскивание заголовка — перемещение</span>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-title" id="drawer-title">Справочник ENUM</span>
+    <button class="btn" id="drawer-close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const DOMAINS = {
+  infra:     { label: 'Инфраструктура и персонал', color: '#2563eb', bg: '#eff6ff' },
+  clients:   { label: 'Клиенты и автомобили',      color: '#059669', bg: '#ecfdf5' },
+  inventory: { label: 'Склад и запчасти',          color: '#d97706', bg: '#fffbeb' },
+  orders:    { label: 'Записи, заказы и гарантии', color: '#7c3aed', bg: '#f5f3ff' }
+};
+
+const ENUMS = [
+  { name: 'center_specialization', values: ['universal', 'german_only', 'japanese_only', 'ev_only'], desc: 'Специализация сервисного центра' },
+  { name: 'engine_type', values: ['petrol', 'diesel', 'hybrid', 'electric', 'lpg'], desc: 'Тип двигателя автомобиля' },
+  { name: 'service_category', values: ['scheduled_maintenance', 'engine_repair', 'chassis_repair', 'body_repair', 'diagnostics', 'tire_service'], desc: 'Категории услуг автосервиса' },
+  { name: 'mechanic_specialization', values: ['engine_specialist', 'electrician', 'body_specialist', 'diagnostician'], desc: 'Специализация мастера' },
+  { name: 'appointment_status', values: ['scheduled', 'confirmed', 'cancelled', 'completed'], desc: 'Статус предварительной записи' },
+  { name: 'work_order_status', values: ['accepted', 'in_progress', 'awaiting_parts', 'ready', 'delivered'], desc: 'Статус заказа-наряда' }
+];
+
+const INITIAL_ENTITIES = [
+  {
+    id: 'service_centers', domain: 'infra', x: 40, y: 40,
+    desc: 'Филиалы сети автосервисов AutoService Pro.',
+    fields: [
+      { name: 'service_center_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'name', type: 'VARCHAR(150)', tags: [] },
+      { name: 'city', type: 'VARCHAR(100)', tags: ['UQ1'] },
+      { name: 'address', type: 'VARCHAR(255)', tags: ['UQ1'] },
+      { name: 'lifts_count', type: 'SMALLINT', tags: [] },
+      { name: 'specialization', type: 'center_specialization', tags: [] }
+    ]
+  },
+  {
+    id: 'service_center_inventory', domain: 'inventory', x: 40, y: 345,
+    desc: 'Остатки запчастей и минимальный порог заказа на складе каждого филиала.',
+    fields: [
+      { name: 'service_center_id', type: 'BIGINT', tags: ['PK', 'FK'] },
+      { name: 'part_id', type: 'BIGINT', tags: ['PK', 'FK'] },
+      { name: 'quantity', type: 'INTEGER', tags: [] },
+      { name: 'min_stock_level', type: 'INTEGER', tags: [] },
+      { name: 'updated_at', type: 'TIMESTAMPTZ', tags: [] }
+    ]
+  },
+  {
+    id: 'parts', domain: 'inventory', x: 40, y: 615,
+    desc: 'Единый каталог запчастей сети с артикулами и базовой ценой.',
+    fields: [
+      { name: 'part_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'sku', type: 'VARCHAR(64)', tags: ['UQ'] },
+      { name: 'name', type: 'VARCHAR(200)', tags: [] },
+      { name: 'manufacturer', type: 'VARCHAR(120)', tags: [] },
+      { name: 'unit_price', type: 'NUMERIC(10,2)', tags: [] }
+    ]
+  },
+  {
+    id: 'work_order_parts', domain: 'inventory', x: 40, y: 905,
+    desc: 'Запчасти, списанные в рамках заказа-наряда (с фиксацией цены).',
+    fields: [
+      { name: 'work_order_id', type: 'BIGINT', tags: ['PK', 'FK'] },
+      { name: 'part_id', type: 'BIGINT', tags: ['PK', 'FK'] },
+      { name: 'quantity', type: 'INTEGER', tags: [] },
+      { name: 'unit_price_at_use', type: 'NUMERIC(10,2)', tags: [] }
+    ]
+  },
+  {
+    id: 'mechanics', domain: 'infra', x: 470, y: 40,
+    desc: 'Мастера сервисных центров: специализация, разряд (3–6), ставка и рейтинг.',
+    fields: [
+      { name: 'mechanic_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'service_center_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'first_name', type: 'VARCHAR(100)', tags: [] },
+      { name: 'last_name', type: 'VARCHAR(100)', tags: [] },
+      { name: 'specialization', type: 'mechanic_specialization', tags: [] },
+      { name: 'grade', type: 'SMALLINT', tags: [] },
+      { name: 'hourly_rate', type: 'NUMERIC(10,2)', tags: [] },
+      { name: 'rating', type: 'NUMERIC(3,2)', tags: [] },
+      { name: 'is_active', type: 'BOOLEAN', tags: [] }
+    ]
+  },
+  {
+    id: 'appointments', domain: 'orders', x: 470, y: 395,
+    desc: 'Предварительная запись клиента на обслуживание.',
+    fields: [
+      { name: 'appointment_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'service_center_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'client_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'vehicle_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'service_category', type: 'service_category', tags: [] },
+      { name: 'service_id', type: 'BIGINT', tags: ['FK', 'NULL'] },
+      { name: 'scheduled_at', type: 'TIMESTAMPTZ', tags: [] },
+      { name: 'status', type: 'appointment_status', tags: [] },
+      { name: 'notes', type: 'TEXT', tags: ['NULL'] },
+      { name: 'created_at', type: 'TIMESTAMPTZ', tags: [] }
+    ]
+  },
+  {
+    id: 'work_orders', domain: 'orders', x: 470, y: 785,
+    desc: 'Заказы-наряды: история обслуживания авто, статус, пробег и итоговая стоимость.',
+    fields: [
+      { name: 'work_order_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'service_center_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'client_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'vehicle_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'appointment_id', type: 'BIGINT', tags: ['FK', 'UQ', 'NULL'] },
+      { name: 'mileage_at_visit', type: 'INTEGER', tags: [] },
+      { name: 'started_at', type: 'TIMESTAMPTZ', tags: [] },
+      { name: 'completed_at', type: 'TIMESTAMPTZ', tags: ['NULL'] },
+      { name: 'status', type: 'work_order_status', tags: [] },
+      { name: 'total_cost', type: 'NUMERIC(12,2)', tags: [] }
+    ]
+  },
+  {
+    id: 'clients', domain: 'clients', x: 920, y: 40,
+    desc: 'Зарегистрированные клиенты сети.',
+    fields: [
+      { name: 'client_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'first_name', type: 'VARCHAR(100)', tags: [] },
+      { name: 'last_name', type: 'VARCHAR(100)', tags: [] },
+      { name: 'phone', type: 'VARCHAR(20)', tags: ['UQ'] },
+      { name: 'email', type: 'VARCHAR(255)', tags: ['UQ', 'NULL'] },
+      { name: 'created_at', type: 'TIMESTAMPTZ', tags: [] }
+    ]
+  },
+  {
+    id: 'vehicles', domain: 'clients', x: 920, y: 335,
+    desc: 'Автомобили клиентов с VIN-номером, текущим пробегом и типом двигателя.',
+    fields: [
+      { name: 'vehicle_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'client_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'vin', type: 'CHAR(17)', tags: ['UQ'] },
+      { name: 'make', type: 'VARCHAR(60)', tags: [] },
+      { name: 'model', type: 'VARCHAR(80)', tags: [] },
+      { name: 'manufacture_year', type: 'SMALLINT', tags: [] },
+      { name: 'mileage_km', type: 'INTEGER', tags: [] },
+      { name: 'engine_type', type: 'engine_type', tags: [] }
+    ]
+  },
+  {
+    id: 'work_order_services', domain: 'orders', x: 920, y: 695,
+    desc: 'Выполняемые работы в заказе-наряде и назначенные мастера.',
+    fields: [
+      { name: 'work_order_service_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'work_order_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'service_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'mechanic_id', type: 'BIGINT', tags: ['FK', 'NULL'] },
+      { name: 'agreed_price', type: 'NUMERIC(10,2)', tags: [] },
+      { name: 'actual_hours', type: 'NUMERIC(5,2)', tags: ['NULL'] },
+      { name: 'completed_at', type: 'TIMESTAMPTZ', tags: ['NULL'] }
+    ]
+  },
+  {
+    id: 'mechanic_reviews', domain: 'orders', x: 920, y: 1020,
+    desc: 'Отзывы клиентов о работе конкретных мастеров по заказу-наряду.',
+    fields: [
+      { name: 'review_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'work_order_id', type: 'BIGINT', tags: ['FK', 'UQ1'] },
+      { name: 'mechanic_id', type: 'BIGINT', tags: ['FK', 'UQ1'] },
+      { name: 'client_id', type: 'BIGINT', tags: ['FK'] },
+      { name: 'score', type: 'SMALLINT', tags: [] },
+      { name: 'comment', type: 'TEXT', tags: ['NULL'] },
+      { name: 'created_at', type: 'TIMESTAMPTZ', tags: [] }
+    ]
+  },
+  {
+    id: 'services', domain: 'infra', x: 1370, y: 335,
+    desc: 'Справочник услуг: категории, базовая стоимость, нормо-часы и базовая гарантия.',
+    fields: [
+      { name: 'service_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'category', type: 'service_category', tags: ['UQ1'] },
+      { name: 'name', type: 'VARCHAR(200)', tags: ['UQ1'] },
+      { name: 'description', type: 'TEXT', tags: ['NULL'] },
+      { name: 'base_price', type: 'NUMERIC(10,2)', tags: [] },
+      { name: 'standard_hours', type: 'NUMERIC(5,2)', tags: [] },
+      { name: 'default_warranty_months', type: 'SMALLINT', tags: ['NULL'] },
+      { name: 'default_warranty_km', type: 'INTEGER', tags: ['NULL'] }
+    ]
+  },
+  {
+    id: 'warranties', domain: 'orders', x: 1370, y: 695,
+    desc: 'Гарантия на выполненную работу (по сроку и/или пробегу).',
+    fields: [
+      { name: 'warranty_id', type: 'BIGINT', tags: ['PK'] },
+      { name: 'work_order_service_id', type: 'BIGINT', tags: ['FK', 'UQ'] },
+      { name: 'start_date', type: 'DATE', tags: [] },
+      { name: 'warranty_months', type: 'SMALLINT', tags: ['NULL'] },
+      { name: 'expires_at', type: 'DATE', tags: ['NULL'] },
+      { name: 'start_mileage_km', type: 'INTEGER', tags: [] },
+      { name: 'warranty_mileage_km', type: 'INTEGER', tags: ['NULL'] },
+      { name: 'expires_at_mileage_km', type: 'INTEGER', tags: ['GEN'] }
+    ]
+  }
+];
+
+const RELATIONS = [
+  { id: 'r1',  from: 'service_centers', to: 'mechanics',                type: 'association', mFrom: '1',    mTo: '0..*', label: 'работают в сервисе',  onDelete: 'RESTRICT' },
+  { id: 'r2',  from: 'service_centers', to: 'service_center_inventory', type: 'composition', mFrom: '1',    mTo: '0..*', label: 'склад филиала',       onDelete: 'CASCADE'  },
+  { id: 'r3',  from: 'parts',           to: 'service_center_inventory', type: 'association', mFrom: '1',    mTo: '0..*', label: 'позиция на складе',   onDelete: 'RESTRICT' },
+  { id: 'r4',  from: 'clients',         to: 'vehicles',                 type: 'association', mFrom: '1',    mTo: '0..*', label: 'владеет авто',        onDelete: 'RESTRICT' },
+  { id: 'r5',  from: 'service_centers', to: 'appointments',             type: 'association', mFrom: '1',    mTo: '0..*', label: 'принимает записи',    onDelete: 'RESTRICT' },
+  { id: 'r6',  from: 'clients',         to: 'appointments',             type: 'association', mFrom: '1',    mTo: '0..*', label: 'оформляет запись',    onDelete: 'RESTRICT' },
+  { id: 'r7',  from: 'vehicles',        to: 'appointments',             type: 'association', mFrom: '1',    mTo: '0..*', label: 'объект записи',       onDelete: 'RESTRICT' },
+  { id: 'r8',  from: 'services',        to: 'appointments',             type: 'association', mFrom: '0..1', mTo: '0..*', label: 'уточняет услугу',     onDelete: 'RESTRICT' },
+  { id: 'r9',  from: 'service_centers', to: 'work_orders',              type: 'association', mFrom: '1',    mTo: '0..*', label: 'обслуживает заказ',   onDelete: 'RESTRICT' },
+  { id: 'r10', from: 'clients',         to: 'work_orders',              type: 'association', mFrom: '1',    mTo: '0..*', label: 'заказчик',            onDelete: 'RESTRICT' },
+  { id: 'r11', from: 'vehicles',        to: 'work_orders',              type: 'association', mFrom: '1',    mTo: '0..*', label: 'история обслуживания',onDelete: 'RESTRICT' },
+  { id: 'r12', from: 'appointments',    to: 'work_orders',              type: 'association', mFrom: '0..1', mTo: '0..1', label: 'основание заказа',    onDelete: 'SET NULL' },
+  { id: 'r13', from: 'work_orders',     to: 'work_order_services',      type: 'composition', mFrom: '1',    mTo: '0..*', label: 'перечень работ',      onDelete: 'CASCADE'  },
+  { id: 'r14', from: 'services',        to: 'work_order_services',      type: 'association', mFrom: '1',    mTo: '0..*', label: 'тип работы',          onDelete: 'RESTRICT' },
+  { id: 'r15', from: 'mechanics',       to: 'work_order_services',      type: 'association', mFrom: '0..1', mTo: '0..*', label: 'назначен мастер',     onDelete: 'RESTRICT' },
+  { id: 'r16', from: 'work_order_services', to: 'warranties',           type: 'composition', mFrom: '1',    mTo: '0..1', label: 'гарантия на работу',  onDelete: 'CASCADE'  },
+  { id: 'r17', from: 'work_orders',     to: 'work_order_parts',         type: 'composition', mFrom: '1',    mTo: '0..*', label: 'списанные запчасти',  onDelete: 'CASCADE'  },
+  { id: 'r18', from: 'parts',           to: 'work_order_parts',         type: 'association', mFrom: '1',    mTo: '0..*', label: 'запчасть каталога',   onDelete: 'RESTRICT' },
+  { id: 'r19', from: 'work_orders',     to: 'mechanic_reviews',         type: 'composition', mFrom: '1',    mTo: '0..*', label: 'отзывы по заказу',    onDelete: 'CASCADE'  },
+  { id: 'r20', from: 'mechanics',       to: 'mechanic_reviews',         type: 'association', mFrom: '1',    mTo: '0..*', label: 'оцениваемый мастер',  onDelete: 'RESTRICT' },
+  { id: 'r21', from: 'clients',         to: 'mechanic_reviews',         type: 'association', mFrom: '1',    mTo: '0..*', label: 'автор отзыва',        onDelete: 'RESTRICT' }
+];
+
+// App state
+const state = {
+  entities: JSON.parse(JSON.stringify(INITIAL_ENTITIES)),
+  domain: 'all',
+  fieldMode: 'all',
+  selectedEntity: null,
+  hoveredEdge: null,
+  scale: 0.78,
+  panX: 30,
+  panY: 20,
+  drawerMode: null // 'enums' | 'entity' | null
+};
+
+const viewport = document.getElementById('viewport');
+const world = document.getElementById('world');
+const nodesLayer = document.getElementById('nodes-layer');
+const edgesSvg = document.getElementById('edges-layer');
+const drawer = document.getElementById('drawer');
+const drawerTitle = document.getElementById('drawer-title');
+const drawerBody = document.getElementById('drawer-body');
+const tooltip = document.getElementById('tooltip');
+const zoomVal = document.getElementById('zoom-val');
+
+const nodeElements = new Map();
+
+function applyTransform() {
+  world.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.scale})`;
+  zoomVal.textContent = Math.round(state.scale * 100) + '%';
+}
+
+function getEntityById(id) {
+  return state.entities.find(e => e.id === id);
+}
+
+function isKeyField(field) {
+  return field.tags.some(t => ['PK', 'FK', 'UQ', 'UQ1', 'GEN'].includes(t));
+}
+
+function renderNodes() {
+  nodesLayer.innerHTML = '';
+  nodeElements.clear();
+
+  state.entities.forEach(entity => {
+    const card = document.createElement('div');
+    card.className = 'entity-card';
+    card.dataset.id = entity.id;
+    card.dataset.domain = entity.domain;
+    card.style.left = entity.x + 'px';
+    card.style.top = entity.y + 'px';
+
+    const visibleFields = state.fieldMode === 'keys'
+      ? entity.fields.filter(isKeyField)
+      : entity.fields;
+
+    const pkCount = visibleFields.filter(f => f.tags.includes('PK')).length;
+
+    const header = document.createElement('div');
+    header.className = 'entity-header';
+    header.innerHTML = `
+      <div class="entity-title-wrap">
+        <div class="entity-stereo">&laquo;entity&raquo;</div>
+        <div class="entity-name">${entity.id}</div>
+      </div>
+      <span class="entity-count">${entity.fields.length} пол.</span>
+    `;
+
+    const body = document.createElement('div');
+    body.className = 'entity-fields';
+
+    visibleFields.forEach((f, idx) => {
+      const row = document.createElement('div');
+      const isLastPk = f.tags.includes('PK') && idx === pkCount - 1 && idx < visibleFields.length - 1;
+      row.className = 'field-row' + (isLastPk ? ' pk-divider' : '');
+
+      const badgesHtml = f.tags.map(t => {
+        if (t === 'PK') return '<span class="badge badge-pk">PK</span>';
+        if (t === 'FK') return '<span class="badge badge-fk">FK</span>';
+        if (t.startsWith('UQ')) return `<span class="badge badge-uq">${t}</span>`;
+        if (t === 'GEN') return '<span class="badge badge-gen">GEN</span>';
+        if (t === 'NULL') return '<span class="badge badge-null">NULL</span>';
+        return '';
+      }).join('');
+
+      row.innerHTML = `
+        <div class="field-left">
+          ${badgesHtml}
+          <span class="field-name ${f.tags.includes('PK') ? 'is-pk' : ''}" title="${f.name}">${f.name}</span>
+        </div>
+        <span class="field-type">${f.type}</span>
+      `;
+      body.appendChild(row);
+    });
+
+    card.appendChild(header);
+    card.appendChild(body);
+    nodesLayer.appendChild(card);
+    nodeElements.set(entity.id, card);
+
+    // Drag card by header
+    let dragging = false;
+    let moved = false;
+    let startX = 0, startY = 0, origX = 0, origY = 0;
+
+    header.addEventListener('mousedown', (ev) => {
+      if (ev.button !== 0) return;
+      ev.stopPropagation();
+      dragging = true;
+      moved = false;
+      startX = ev.clientX;
+      startY = ev.clientY;
+      origX = entity.x;
+      origY = entity.y;
+      card.style.zIndex = 30;
+    });
+
+    window.addEventListener('mousemove', (ev) => {
+      if (!dragging) return;
+      const dx = (ev.clientX - startX) / state.scale;
+      const dy = (ev.clientY - startY) / state.scale;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+      entity.x = Math.round(origX + dx);
+      entity.y = Math.round(origY + dy);
+      card.style.left = entity.x + 'px';
+      card.style.top = entity.y + 'px';
+      renderEdges();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      card.style.zIndex = '';
+    });
+
+    card.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (moved) return;
+      selectEntity(state.selectedEntity === entity.id ? null : entity.id);
+    });
+  });
+
+  updateHighlights();
+  renderEdges();
+}
+
+function getBox(id) {
+  const el = nodeElements.get(id);
+  const ent = getEntityById(id);
+  const w = el ? el.offsetWidth : 312;
+  const h = el ? el.offsetHeight : 200;
+  return { x: ent.x, y: ent.y, w, h, cx: ent.x + w / 2, cy: ent.y + h / 2 };
+}
+
+function chooseSide(fromBox, toBox) {
+  const dx = toBox.cx - fromBox.cx;
+  const dy = toBox.cy - fromBox.cy;
+  if (Math.abs(dx) * 0.85 > Math.abs(dy)) {
+    return dx >= 0 ? 'right' : 'left';
+  }
+  return dy >= 0 ? 'bottom' : 'top';
+}
+
+function anchorPoint(box, side, slotIdx, slotCount) {
+  const frac = (slotIdx + 1) / (slotCount + 1);
+  const padX = Math.min(36, box.w * 0.14);
+  const padY = Math.min(32, box.h * 0.14);
+  if (side === 'left')   return { x: box.x, y: box.y + padY + (box.h - 2 * padY) * frac, nx: -1, ny: 0 };
+  if (side === 'right')  return { x: box.x + box.w, y: box.y + padY + (box.h - 2 * padY) * frac, nx: 1, ny: 0 };
+  if (side === 'top')    return { x: box.x + padX + (box.w - 2 * padX) * frac, y: box.y, nx: 0, ny: -1 };
+  return { x: box.x + padX + (box.w - 2 * padX) * frac, y: box.y + box.h, nx: 0, ny: 1 };
+}
+
+function computeEdgeGeometry() {
+  const boxes = {};
+  state.entities.forEach(e => { boxes[e.id] = getBox(e.id); });
+
+  const sideBuckets = {};
+  const addBucket = (entityId, side, relId, role, otherCenter) => {
+    const key = `${entityId}:${side}`;
+    if (!sideBuckets[key]) sideBuckets[key] = [];
+    sideBuckets[key].push({ relId, role, sortVal: (side === 'left' || side === 'right') ? otherCenter.y : otherCenter.x });
+  };
+
+  const relSides = {};
+  RELATIONS.forEach(r => {
+    const b1 = boxes[r.from];
+    const b2 = boxes[r.to];
+    const s1 = chooseSide(b1, b2);
+    const s2 = chooseSide(b2, b1);
+    relSides[r.id] = { s1, s2 };
+    addBucket(r.from, s1, r.id, 'from', { x: b2.cx, y: b2.cy });
+    addBucket(r.to,   s2, r.id, 'to',   { x: b1.cx, y: b1.cy });
+  });
+
+  Object.values(sideBuckets).forEach(list => list.sort((a, b) => a.sortVal - b.sortVal));
+
+  return RELATIONS.map(r => {
+    const { s1, s2 } = relSides[r.id];
+    const bFrom = sideBuckets[`${r.from}:${s1}`];
+    const bTo   = sideBuckets[`${r.to}:${s2}`];
+    const i1 = bFrom.findIndex(x => x.relId === r.id && x.role === 'from');
+    const i2 = bTo.findIndex(x => x.relId === r.id && x.role === 'to');
+
+    const p1 = anchorPoint(boxes[r.from], s1, i1, bFrom.length);
+    const p2 = anchorPoint(boxes[r.to],   s2, i2, bTo.length);
+
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    const tension = Math.max(48, Math.min(140, dist * 0.34));
+
+    const startOffset = r.type === 'composition' ? 14 : 0;
+    const sx = p1.x + p1.nx * startOffset;
+    const sy = p1.y + p1.ny * startOffset;
+
+    const c1x = sx + p1.nx * tension;
+    const c1y = sy + p1.ny * tension;
+    const c2x = p2.x + p2.nx * tension;
+    const c2y = p2.y + p2.ny * tension;
+
+    const pathD = `M ${sx} ${sy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+
+    // Diamond polygon for UML composition at source endpoint
+    let diamondPts = null;
+    if (r.type === 'composition') {
+      const dx = p1.nx, dy = p1.ny;
+      const px = -dy, py = dx;
+      const tip = [p1.x, p1.y];
+      const left = [p1.x + dx * 7 + px * 4.5, p1.y + dy * 7 + py * 4.5];
+      const back = [p1.x + dx * 14, p1.y + dy * 14];
+      const right = [p1.x + dx * 7 - px * 4.5, p1.y + dy * 7 - py * 4.5];
+      diamondPts = [tip, left, back, right].map(p => p.join(',')).join(' ');
+    }
+
+    // Multiplicity label positions
+    const mFromPos = {
+      x: p1.x + p1.nx * (r.type === 'composition' ? 24 : 15) + (p1.ny !== 0 ? 14 : 0),
+      y: p1.y + p1.ny * (r.type === 'composition' ? 24 : 15) + (p1.nx !== 0 ? -9 : 4)
+    };
+    const mToPos = {
+      x: p2.x + p2.nx * 16 + (p2.ny !== 0 ? 14 : 0),
+      y: p2.y + p2.ny * 16 + (p2.nx !== 0 ? -9 : 4)
+    };
+
+    return { rel: r, pathD, diamondPts, mFromPos, mToPos };
+  });
+}
+
+function getEdgeVisibility(rel) {
+  const fromEnt = getEntityById(rel.from);
+  const toEnt = getEntityById(rel.to);
+  const inDomain = state.domain === 'all' || fromEnt.domain === state.domain || toEnt.domain === state.domain;
+
+  if (!inDomain) return 'hidden';
+  if (state.selectedEntity) {
+    return (rel.from === state.selectedEntity || rel.to === state.selectedEntity) ? 'active' : 'dimmed';
+  }
+  return 'normal';
+}
+
+function renderEdges() {
+  const geom = computeEdgeGeometry();
+  const cs = getComputedStyle(document.body);
+  const colDefault = cs.getPropertyValue('--edge-default').trim();
+  const colComp = cs.getPropertyValue('--edge-comp').trim();
+  const colActive = cs.getPropertyValue('--edge-active').trim();
+  const colBg = cs.getPropertyValue('--bg').trim();
+
+  let svgHtml = '';
+
+  // Sort so active edges draw on top
+  const order = { hidden: 0, dimmed: 1, normal: 2, active: 3 };
+  geom.sort((a, b) => order[getEdgeVisibility(a.rel)] - order[getEdgeVisibility(b.rel)]);
+
+  geom.forEach(item => {
+    const r = item.rel;
+    const vis = getEdgeVisibility(r);
+    if (vis === 'hidden') return;
+
+    const isHover = state.hoveredEdge === r.id;
+    const isActive = vis === 'active' || isHover;
+    const opacity = vis === 'dimmed' && !isHover ? 0.14 : 1;
+    const stroke = isActive ? colActive : (r.type === 'composition' ? colComp : colDefault);
+    const strokeWidth = isActive ? 2.4 : (r.type === 'composition' ? 1.8 : 1.4);
+
+    svgHtml += `<g class="edge-group" data-rel="${r.id}" opacity="${opacity}">`;
+    svgHtml += `<path d="${item.pathD}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" />`;
+    if (item.diamondPts) {
+      svgHtml += `<polygon points="${item.diamondPts}" fill="${stroke}" stroke="${stroke}" stroke-width="1" />`;
+    }
+    svgHtml += `<path class="edge-hit" data-rel="${r.id}" d="${item.pathD}" fill="none" stroke="transparent" stroke-width="14" />`;
+
+    if (vis !== 'dimmed' || isHover) {
+      const fontWeight = isActive ? '700' : '600';
+      const txtColor = isActive ? colActive : colComp;
+      svgHtml += `
+        <text x="${item.mFromPos.x}" y="${item.mFromPos.y}" font-size="10.5" font-weight="${fontWeight}"
+              font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle"
+              fill="${txtColor}" stroke="${colBg}" stroke-width="3" paint-order="stroke">${r.mFrom}</text>
+        <text x="${item.mToPos.x}" y="${item.mToPos.y}" font-size="10.5" font-weight="${fontWeight}"
+              font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle"
+              fill="${txtColor}" stroke="${colBg}" stroke-width="3" paint-order="stroke">${r.mTo}</text>
+      `;
+    }
+    svgHtml += `</g>`;
+  });
+
+  edgesSvg.innerHTML = svgHtml;
+
+  edgesSvg.querySelectorAll('.edge-hit').forEach(hit => {
+    hit.addEventListener('mouseenter', (ev) => {
+      const relId = hit.dataset.rel;
+      state.hoveredEdge = relId;
+      renderEdges();
+      showEdgeTooltip(relId, ev);
+    });
+    hit.addEventListener('mousemove', (ev) => {
+      moveTooltip(ev);
+    });
+    hit.addEventListener('mouseleave', () => {
+      state.hoveredEdge = null;
+      renderEdges();
+      hideTooltip();
+    });
+  });
+}
+
+function showEdgeTooltip(relId, ev) {
+  const r = RELATIONS.find(x => x.id === relId);
+  if (!r) return;
+  const kind = r.type === 'composition' ? 'Композиция (*--)' : 'Ассоциация (--)';
+  tooltip.innerHTML = `
+    <div style="font-weight:700;margin-bottom:2px">${r.label}</div>
+    <div class="tooltip-mono">${r.from} (${r.mFrom}) → ${r.to} (${r.mTo})</div>
+    <div style="font-size:11px;color:#cbd5e1;margin-top:3px">${kind} · ON DELETE ${r.onDelete}</div>
+  `;
+  tooltip.classList.add('show');
+  moveTooltip(ev);
+}
+
+function moveTooltip(ev) {
+  tooltip.style.left = Math.min(window.innerWidth - 315, ev.clientX + 14) + 'px';
+  tooltip.style.top = Math.min(window.innerHeight - 90, ev.clientY + 14) + 'px';
+}
+
+function hideTooltip() {
+  tooltip.classList.remove('show');
+}
+
+function updateHighlights() {
+  const relatedIds = new Set();
+  if (state.selectedEntity) {
+    relatedIds.add(state.selectedEntity);
+    RELATIONS.forEach(r => {
+      if (r.from === state.selectedEntity) relatedIds.add(r.to);
+      if (r.to === state.selectedEntity) relatedIds.add(r.from);
+    });
+  }
+
+  state.entities.forEach(ent => {
+    const card = nodeElements.get(ent.id);
+    if (!card) return;
+    card.classList.remove('selected', 'related', 'dimmed');
+
+    const inDomain = state.domain === 'all' || ent.domain === state.domain;
+    if (!inDomain) {
+      card.classList.add('dimmed');
+      return;
+    }
+
+    if (state.selectedEntity) {
+      if (ent.id === state.selectedEntity) card.classList.add('selected');
+      else if (relatedIds.has(ent.id)) card.classList.add('related');
+      else card.classList.add('dimmed');
+    }
+  });
+}
+
+function selectEntity(entityId) {
+  state.selectedEntity = entityId;
+  updateHighlights();
+  renderEdges();
+  if (entityId) {
+    openEntityDrawer(entityId);
+  } else if (state.drawerMode === 'entity') {
+    closeDrawer();
+  }
+}
+
+function openEntityDrawer(entityId) {
+  const ent = getEntityById(entityId);
+  if (!ent) return;
+  state.drawerMode = 'entity';
+  drawerTitle.textContent = ent.id;
+
+  const outgoing = RELATIONS.filter(r => r.from === entityId);
+  const incoming = RELATIONS.filter(r => r.to === entityId);
+  const dom = DOMAINS[ent.domain];
+
+  const renderRelList = (list, dir) => {
+    if (!list.length) return '<div style="color:var(--text-muted);font-size:12px">Нет связей</div>';
+    return list.map(r => {
+      const target = dir === 'out' ? r.to : r.from;
+      return `
+        <div class="rel-list-item" data-jump="${target}">
+          <div class="rel-top">
+            <span>${dir === 'out' ? '→ ' + r.to : '← ' + r.from}</span>
+            <span>${r.mFrom} : ${r.mTo}</span>
+          </div>
+          <div class="rel-meta">
+            <span>${r.label}</span>
+            <span>${r.type === 'composition' ? 'CASCADE' : r.onDelete}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  drawerBody.innerHTML = `
+    <div style="margin-bottom:10px;display:flex;align-items:center;gap:6px">
+      <span class="dot" style="background:${dom.color}"></span>
+      <span style="font-size:12px;color:var(--text-muted)">${dom.label}</span>
+    </div>
+    <p style="margin:0 0 12px;line-height:1.45">${ent.desc}</p>
+
+    <div class="section-label">Исходящие связи (${outgoing.length})</div>
+    ${renderRelList(outgoing, 'out')}
+
+    <div class="section-label">Входящие связи (${incoming.length})</div>
+    ${renderRelList(incoming, 'in')}
+  `;
+
+  drawerBody.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', () => selectEntity(el.dataset.jump));
+  });
+
+  drawer.classList.add('open');
+}
+
+function openEnumsDrawer() {
+  if (state.drawerMode === 'enums' && drawer.classList.contains('open')) {
+    closeDrawer();
+    return;
+  }
+  state.drawerMode = 'enums';
+  drawerTitle.textContent = 'Справочник типов ENUM (6)';
+  drawerBody.innerHTML = ENUMS.map(en => `
+    <div class="enum-card">
+      <div class="enum-name">&laquo;enumeration&raquo; ${en.name}</div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:7px">${en.desc}</div>
+      <div class="enum-vals">
+        ${en.values.map(v => `<span class="enum-val">${v}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  drawer.classList.add('open');
+}
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  state.drawerMode = null;
+}
+
+function fitToScreen() {
+  const pad = 40;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  state.entities.forEach(e => {
+    const b = getBox(e.id);
+    minX = Math.min(minX, b.x);
+    minY = Math.min(minY, b.y);
+    maxX = Math.max(maxX, b.x + b.w);
+    maxY = Math.max(maxY, b.y + b.h);
+  });
+  const vw = viewport.clientWidth;
+  const vh = viewport.clientHeight;
+  const contentW = maxX - minX + pad * 2;
+  const contentH = maxY - minY + pad * 2;
+  const s = Math.max(0.35, Math.min(1.15, Math.min(vw / contentW, vh / contentH)));
+  state.scale = s;
+  state.panX = (vw - (maxX - minX) * s) / 2 - minX * s;
+  state.panY = (vh - (maxY - minY) * s) / 2 - minY * s;
+  applyTransform();
+}
+
+// Export self-contained crisp vector SVG
+function exportSVG() {
+  const geom = computeEdgeGeometry();
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  const boxes = {};
+  state.entities.forEach(e => {
+    const b = getBox(e.id);
+    boxes[e.id] = b;
+    minX = Math.min(minX, b.x);
+    minY = Math.min(minY, b.y);
+    maxX = Math.max(maxX, b.x + b.w);
+    maxY = Math.max(maxY, b.y + b.h);
+  });
+
+  const pad = 40;
+  const width = Math.ceil(maxX - minX + pad * 2);
+  const height = Math.ceil(maxY - minY + pad * 2);
+  const ox = -minX + pad;
+  const oy = -minY + pad;
+
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const parts = [];
+  parts.push(`<?xml version="1.0" encoding="UTF-8"?>`);
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`);
+  parts.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
+  parts.push(`<g transform="translate(${ox},${oy})">`);
+
+  // Edges
+  geom.forEach(item => {
+    const r = item.rel;
+    const stroke = r.type === 'composition' ? '#334155' : '#64748b';
+    const sw = r.type === 'composition' ? 1.8 : 1.3;
+    parts.push(`<path d="${item.pathD}" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`);
+    if (item.diamondPts) {
+      parts.push(`<polygon points="${item.diamondPts}" fill="${stroke}"/>`);
+    }
+    parts.push(`<text x="${item.mFromPos.x}" y="${item.mFromPos.y}" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${esc(r.mFrom)}</text>`);
+    parts.push(`<text x="${item.mToPos.x}" y="${item.mToPos.y}" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${esc(r.mTo)}</text>`);
+  });
+
+  // Entity boxes
+  state.entities.forEach(e => {
+    const b = boxes[e.id];
+    const dom = DOMAINS[e.domain];
+    const visibleFields = state.fieldMode === 'keys' ? e.fields.filter(isKeyField) : e.fields;
+    const rowH = 22;
+    const headH = 44;
+    const boxH = headH + visibleFields.length * rowH + 10;
+
+    parts.push(`<g transform="translate(${b.x},${b.y})">`);
+    parts.push(`<rect x="0" y="0" width="${b.w}" height="${boxH}" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>`);
+    parts.push(`<path d="M 0 8 Q 0 0 8 0 L ${b.w - 8} 0 Q ${b.w} 0 ${b.w} 8 L ${b.w} ${headH} L 0 ${headH} Z" fill="${dom.bg}"/>`);
+    parts.push(`<rect x="0" y="0" width="${b.w}" height="4" rx="2" fill="${dom.color}"/>`);
+    parts.push(`<line x1="0" y1="${headH}" x2="${b.w}" y2="${headH}" stroke="#cbd5e1" stroke-width="1"/>`);
+    parts.push(`<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>`);
+    parts.push(`<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">${esc(e.id)}</text>`);
+
+    visibleFields.forEach((f, idx) => {
+      const y = headH + 18 + idx * rowH;
+      const prefix = f.tags.length ? `[${f.tags.join(',')}] ` : '';
+      const fw = f.tags.includes('PK') ? '700' : '400';
+      parts.push(`<text x="12" y="${y}" font-size="11" font-weight="${fw}" font-family="Menlo,Consolas,monospace" fill="#1e293b">${esc(prefix + f.name)}</text>`);
+      parts.push(`<text x="${b.w - 12}" y="${y}" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">${esc(f.type)}</text>`);
+    });
+    parts.push(`</g>`);
+  });
+
+  parts.push(`</g></svg>`);
+
+  const blob = new Blob([parts.join('\n')], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'autoservice_pro_uml.svg';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Pan & Zoom handlers
+let isPanning = false, panStartX = 0, panStartY = 0;
+
+viewport.addEventListener('mousedown', (ev) => {
+  if (ev.button !== 0) return;
+  isPanning = true;
+  panStartX = ev.clientX - state.panX;
+  panStartY = ev.clientY - state.panY;
+  viewport.classList.add('panning');
+});
+
+window.addEventListener('mousemove', (ev) => {
+  if (!isPanning) return;
+  state.panX = ev.clientX - panStartX;
+  state.panY = ev.clientY - panStartY;
+  applyTransform();
+});
+
+window.addEventListener('mouseup', () => {
+  isPanning = false;
+  viewport.classList.remove('panning');
+});
+
+viewport.addEventListener('click', () => {
+  if (state.selectedEntity) selectEntity(null);
+});
+
+viewport.addEventListener('wheel', (ev) => {
+  ev.preventDefault();
+  const rect = viewport.getBoundingClientRect();
+  const mx = ev.clientX - rect.left;
+  const my = ev.clientY - rect.top;
+  const factor = ev.deltaY < 0 ? 1.1 : 0.9;
+  const newScale = Math.max(0.3, Math.min(2.0, state.scale * factor));
+  state.panX = mx - (mx - state.panX) * (newScale / state.scale);
+  state.panY = my - (my - state.panY) * (newScale / state.scale);
+  state.scale = newScale;
+  applyTransform();
+}, { passive: false });
+
+// Toolbar bindings
+document.querySelectorAll('#domain-filters .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#domain-filters .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.domain = btn.dataset.domain;
+    updateHighlights();
+    renderEdges();
+  });
+});
+
+document.querySelectorAll('#mode-toggle .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#mode-toggle .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.fieldMode = btn.dataset.mode;
+    renderNodes();
+  });
+});
+
+document.getElementById('btn-enums').addEventListener('click', openEnumsDrawer);
+document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+document.getElementById('btn-export-svg').addEventListener('click', exportSVG);
+
+document.getElementById('btn-theme').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  renderEdges();
+});
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  state.entities = JSON.parse(JSON.stringify(INITIAL_ENTITIES));
+  state.selectedEntity = null;
+  state.domain = 'all';
+  document.querySelectorAll('#domain-filters .btn').forEach(b => b.classList.toggle('active', b.dataset.domain === 'all'));
+  closeDrawer();
+  renderNodes();
+  fitToScreen();
+});
+
+document.getElementById('zoom-in').addEventListener('click', () => {
+  state.scale = Math.min(2.0, state.scale * 1.15);
+  applyTransform();
+});
+document.getElementById('zoom-out').addEventListener('click', () => {
+  state.scale = Math.max(0.3, state.scale / 1.15);
+  applyTransform();
+});
+document.getElementById('zoom-fit').addEventListener('click', fitToScreen);
+
+// Init
+renderNodes();
+requestAnimationFrame(fitToScreen);
+</script>
+</body>
+</html>
