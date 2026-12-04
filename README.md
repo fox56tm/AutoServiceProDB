@@ -31,7 +31,7 @@ sudo docker compose --profile tools stop
 sudo docker compose --profile tools down -v
 ```
 
-## 6. Доступы
+## 5. Accesses
 
 pgAdmin: http://localhost:5050
 
