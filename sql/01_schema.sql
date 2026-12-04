@@ -1,10 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS autoservice;
 SET search_path TO autoservice, public;
 
--- =========================================================
--- 1. Пользовательские типы (ENUM)
--- =========================================================
-
 CREATE TYPE center_specialization AS ENUM (
     'universal',      -- универсальный
     'german_only',    -- только немецкие авто
@@ -50,10 +46,6 @@ CREATE TYPE work_order_status AS ENUM (
     'ready',          -- готов
     'delivered'       -- выдан
 );
-
--- =========================================================
--- 2. Основные сущности и справочники
--- =========================================================
 
 CREATE TABLE service_centers (
     service_center_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -117,10 +109,6 @@ CREATE TABLE parts (
     unit_price   NUMERIC(10, 2) NOT NULL CHECK (unit_price >= 0)
 );
 
--- =========================================================
--- 3. Складские остатки по сервисам
--- =========================================================
-
 CREATE TABLE service_center_inventory (
     service_center_id BIGINT      NOT NULL REFERENCES service_centers (service_center_id) ON DELETE CASCADE,
     part_id           BIGINT      NOT NULL REFERENCES parts (part_id) ON DELETE RESTRICT,
@@ -129,10 +117,6 @@ CREATE TABLE service_center_inventory (
     updated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (service_center_id, part_id)
 );
-
--- =========================================================
--- 4. Предварительная запись и заказы-наряды
--- =========================================================
 
 CREATE TABLE appointments (
     appointment_id    BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -200,10 +184,6 @@ CREATE TABLE mechanic_reviews (
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     UNIQUE (work_order_id, mechanic_id)
 );
-
--- =========================================================
--- 5. Индексы под внешние ключи и типовые выборки
--- =========================================================
 
 CREATE INDEX idx_vehicles_client_id            ON vehicles (client_id);
 CREATE INDEX idx_mechanics_center_id           ON mechanics (service_center_id);
