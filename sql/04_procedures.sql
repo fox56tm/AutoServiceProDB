@@ -6,12 +6,19 @@
 --    Процедура автоматически отправляет клиентам уведомления о необходимости планового ТО или контрольного осмотра по гарантии. 
 --    Вывести список клиентов и автомобилей, для которых отправлены напоминания.
 
+-- Идемпотентное создание типа уведомлений
+DO $$
+BEGIN
+    CREATE TYPE autoservice.notification_type AS ENUM (
+        'maintenance_reminder', -- напоминание о плановом ТО
+        'warranty_inspection'   -- контрольный осмотр по гарантии
+    );
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END;
+$$;
 
-CREATE TYPE autoservice.notification_type AS ENUM (
-    'maintenance_reminder', -- напоминание о плановом ТО
-    'warranty_inspection'   -- контрольный осмотр по гарантии
-);
-
+-- Таблица отправленных уведомлений и индексы
 CREATE TABLE IF NOT EXISTS autoservice.client_notifications (
     notification_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     client_id         BIGINT                        NOT NULL REFERENCES autoservice.clients (client_id) ON DELETE CASCADE,
@@ -24,7 +31,13 @@ CREATE TABLE IF NOT EXISTS autoservice.client_notifications (
 CREATE INDEX IF NOT EXISTS idx_notifications_client_sent
     ON autoservice.client_notifications (client_id, sent_at DESC);
 
-CREATE OR REPLACE FUNCTION autoservice.send_maintenance_reminders()
+CREATE INDEX IF NOT EXISTS idx_notifications_vehicle_type_sent
+    ON autoservice.client_notifications (vehicle_id, notification_type, sent_at DESC);
+
+-- Функция автоматического напоминания о ТО и гарантийном осмотре
+CREATE OR REPLACE FUNCTION autoservice.send_maintenance_reminders(
+    p_cooldown_days INT DEFAULT 30
+)
 RETURNS TABLE (
     notification_id   BIGINT,
     client_id         BIGINT,
@@ -37,10 +50,8 @@ RETURNS TABLE (
     notification_type autoservice.notification_type,
     message           TEXT
 )
-LANGUAGE plpgsql
+LANGUAGE sql
 AS $$
-BEGIN
-    RETURN QUERY
     WITH last_maintenance AS (
         -- Последнее завершённое плановое ТО для каждого автомобиля
         SELECT DISTINCT ON (wo.vehicle_id)
@@ -63,8 +74,11 @@ BEGIN
         -- Активные гарантии, срок которых истекает в ближайшие 30 дней
         SELECT
             wo.vehicle_id,
-            MIN(w.expires_at)                                 AS nearest_expiry_date,
-            STRING_AGG(DISTINCT s.name, ', ' ORDER BY s.name) AS service_names
+            STRING_AGG(
+                DISTINCT FORMAT('%s (до %s)', s.name, TO_CHAR(w.expires_at, 'DD.MM.YYYY')),
+                ', '
+                ORDER BY FORMAT('%s (до %s)', s.name, TO_CHAR(w.expires_at, 'DD.MM.YYYY'))
+            ) AS warranty_details
         FROM autoservice.warranties AS w
         JOIN autoservice.work_order_services AS wos
             ON wos.work_order_service_id = w.work_order_service_id
@@ -114,12 +128,11 @@ BEGIN
             v.vehicle_id,
             'warranty_inspection'::autoservice.notification_type AS n_type,
             FORMAT(
-                'Приглашаем на контрольный осмотр %s %s (VIN %s): до %s истекает гарантия на работы (%s).',
+                'Приглашаем на контрольный осмотр %s %s (VIN %s): истекает гарантия на работы — %s.',
                 v.make,
                 v.model,
                 v.vin,
-                TO_CHAR(ew.nearest_expiry_date, 'DD.MM.YYYY'),
-                ew.service_names
+                ew.warranty_details
             ) AS n_message
         FROM autoservice.vehicles AS v
         JOIN expiring_warranties AS ew
@@ -143,6 +156,14 @@ BEGIN
             ar.n_type,
             ar.n_message
         FROM all_reminders AS ar
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM autoservice.client_notifications AS existing
+            WHERE p_cooldown_days > 0
+              AND existing.vehicle_id = ar.vehicle_id
+              AND existing.notification_type = ar.n_type
+              AND existing.sent_at >= NOW() - make_interval(days => p_cooldown_days)
+        )
         RETURNING
             cn.notification_id,
             cn.client_id,
@@ -167,7 +188,7 @@ BEGIN
     JOIN autoservice.vehicles AS v
         ON v.vehicle_id = ins.vehicle_id
     ORDER BY c.client_id, v.vehicle_id, ins.notification_type;
-END;
 $$;
+
 
 SELECT * FROM autoservice.send_maintenance_reminders();
