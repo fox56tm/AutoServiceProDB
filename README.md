@@ -15,8 +15,8 @@ sudo docker compose ps
 ## 2. Create schema and insert data
 
 ```bash
-sudo docker compose exec -T postgres psql -U autoservice -d autoservice_db < src/01_schema.sql
-sudo docker compose exec -T postgres psql -U autoservice -d autoservice_db < src/02_generate_data.sql
+sudo docker compose exec -T postgres psql -U autoservice -d autoservice_db < sql/01_schema.sql
+sudo docker compose exec -T postgres psql -U autoservice -d autoservice_db < sql/02_generate_data.sql
 ```
 
 ## 3. Stop db

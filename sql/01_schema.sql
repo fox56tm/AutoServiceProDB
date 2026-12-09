@@ -136,7 +136,7 @@ CREATE TABLE work_orders (
     service_center_id BIGINT            NOT NULL REFERENCES service_centers (service_center_id) ON DELETE RESTRICT,
     client_id         BIGINT            NOT NULL REFERENCES clients (client_id) ON DELETE RESTRICT,
     vehicle_id        BIGINT            NOT NULL REFERENCES vehicles (vehicle_id) ON DELETE RESTRICT,
-    appointment_id    BIGINT            UNIQUE REFERENCES appointments (appointment_id) ON DELETE SET NULL,
+    appointment_id    BIGINT            NOT NULL UNIQUE REFERENCES appointments (appointment_id) ON DELETE RESTRICT,
     mileage_at_visit  INTEGER           NOT NULL CHECK (mileage_at_visit >= 0),
     started_at        TIMESTAMPTZ       NOT NULL DEFAULT NOW(),
     completed_at      TIMESTAMPTZ       CHECK (completed_at IS NULL OR completed_at >= started_at),
@@ -185,6 +185,47 @@ CREATE TABLE mechanic_reviews (
     UNIQUE (work_order_id, mechanic_id)
 );
 
+-- связь категорий услуг и специализаций мастеров.
+CREATE TABLE category_specializations (
+    service_category        service_category        NOT NULL,
+    mechanic_specialization mechanic_specialization NOT NULL,
+    PRIMARY KEY (service_category, mechanic_specialization)
+);
+
+-- заполнение соответствий сразу при создании схемы
+INSERT INTO category_specializations (service_category, mechanic_specialization) VALUES
+    ('scheduled_maintenance', 'engine_specialist'),
+    ('scheduled_maintenance', 'diagnostician'),
+    ('engine_repair',         'engine_specialist'),
+    ('chassis_repair',        'engine_specialist'),
+    ('chassis_repair',        'diagnostician'),
+    ('body_repair',           'body_specialist'),
+    ('diagnostics',           'diagnostician'),
+    ('diagnostics',           'electrician'),
+    ('tire_service',          'engine_specialist'),
+    ('tire_service',          'body_specialist');
+
+-- тип и таблица уведомлений (для процедуры ТО)
+CREATE TYPE notification_type AS ENUM (
+    'maintenance_reminder', -- напоминание о ТО
+    'warranty_inspection'   -- контрольный осмотр по гарантии
+);
+
+-- журнал отправленных клиентам уведомлений (для процедуры о ТО)
+CREATE TABLE client_notifications (
+    notification_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    client_id         BIGINT            NOT NULL REFERENCES clients (client_id) ON DELETE CASCADE,
+    vehicle_id        BIGINT            NOT NULL REFERENCES vehicles (vehicle_id) ON DELETE CASCADE,
+    notification_type notification_type NOT NULL,
+    message           TEXT              NOT NULL,
+    sent_at           TIMESTAMPTZ       NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_notifications_client_sent
+    ON client_notifications (client_id, sent_at DESC);
+
+CREATE INDEX idx_notifications_vehicle_type_sent
+    ON client_notifications (vehicle_id, notification_type, sent_at DESC);
 CREATE INDEX idx_vehicles_client_id            ON vehicles (client_id);
 CREATE INDEX idx_mechanics_center_id           ON mechanics (service_center_id);
 CREATE INDEX idx_inventory_part_id             ON service_center_inventory (part_id);
