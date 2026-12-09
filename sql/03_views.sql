@@ -64,20 +64,8 @@ ORDER BY service_center_name, efficiency_ratio DESC;
 -- день недели и время, когда сервис наименее загружен, но при этом доступны мастера нужной специализации. 
 -- Учесть среднее время выполнения каждого типа услуг.
 
-WITH category_specs (service_category, specialization) AS (
-    VALUES
-        ('scheduled_maintenance'::autoservice.service_category, 'engine_specialist'::autoservice.mechanic_specialization),
-        ('scheduled_maintenance'::autoservice.service_category, 'diagnostician'::autoservice.mechanic_specialization),
-        ('engine_repair'::autoservice.service_category,         'engine_specialist'::autoservice.mechanic_specialization),
-        ('chassis_repair'::autoservice.service_category,        'engine_specialist'::autoservice.mechanic_specialization),
-        ('chassis_repair'::autoservice.service_category,        'diagnostician'::autoservice.mechanic_specialization),
-        ('body_repair'::autoservice.service_category,           'body_specialist'::autoservice.mechanic_specialization),
-        ('diagnostics'::autoservice.service_category,           'diagnostician'::autoservice.mechanic_specialization),
-        ('diagnostics'::autoservice.service_category,           'electrician'::autoservice.mechanic_specialization),
-        ('tire_service'::autoservice.service_category,          'engine_specialist'::autoservice.mechanic_specialization),
-        ('tire_service'::autoservice.service_category,          'body_specialist'::autoservice.mechanic_specialization)
-),
-service_durations AS (
+CREATE OR REPLACE VIEW autoservice.v_optimal_booking_time AS
+WITH service_durations AS (
     SELECT
         s.category                                                                                AS service_category,
         ROUND(COALESCE(AVG(wos.actual_hours), AVG(s.standard_hours)), 2)                          AS avg_hours,
@@ -98,8 +86,8 @@ center_availability AS (
     JOIN autoservice.mechanics AS m
         ON m.service_center_id = sc.service_center_id
        AND m.is_active = TRUE
-    JOIN category_specs AS cs
-        ON cs.specialization = m.specialization
+    JOIN autoservice.category_specializations AS cs
+        ON cs.mechanic_specialization = m.specialization
     GROUP BY sc.service_center_id, sc.name, cs.service_category
 ),
 order_durations AS (

@@ -1,3 +1,169 @@
+SET search_path TO autoservice, public;
+
+
+--Проверка перед созданием заказа-наряда. Перед принятием автомобиля в работу проверить:
+--   - есть ли свободные подъёмники в сервисе на указанное время;
+--   - доступны ли мастера нужной специализации;
+--   - есть ли необходимые запчасти на складе (если указаны в заказе);
+--   - не превышает ли количество заказов мастера в день лимит (8 заказов).
+--   
+--   Напишите хранимую процедуру, которая будет принимать параметрами 
+--   ID сервиса, тип услуги, дату и время, и будет печатать ответ "можно принять" или "нельзя"
+--   с указанием причины отказа. На основании процедуры сделайте триггер, который будет блокировать
+--   создание заказа-наряда, если вердикт "нельзя".
+
+CREATE OR REPLACE PROCEDURE autoservice.check_work_order_acceptance(
+    p_service_center_id BIGINT,                        -- ID сервисного центра
+    p_service_category  autoservice.service_category,  -- категория услуги
+    p_visit_time        TIMESTAMPTZ,                   -- дата и время приёма автомобиля
+    p_part_ids          BIGINT[] DEFAULT NULL,         -- опционально: массив ID запчастей
+    INOUT p_verdict     TEXT     DEFAULT NULL          -- "можно принять" / "нельзя: ..."
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_total_lifts     SMALLINT;
+    v_busy_lifts      INTEGER;
+    v_total_mechanics INTEGER;
+    v_free_mechanics  INTEGER := 0;
+    v_mechanic_id     BIGINT;
+    v_orders_today    INTEGER;
+    v_part_id         BIGINT;
+    v_part_qty        INTEGER;
+BEGIN
+    --существование сервиса и число подъёмников
+    SELECT lifts_count
+    INTO v_total_lifts
+    FROM autoservice.service_centers
+    WHERE service_center_id = p_service_center_id;
+
+    IF NOT FOUND THEN
+        p_verdict := 'нельзя: нет центра с таким ID';
+        RAISE NOTICE '%', p_verdict;
+        RETURN;
+    END IF;
+
+    -- свободные подъёмники в указанное время
+    SELECT COUNT(*)
+    INTO v_busy_lifts
+    FROM autoservice.work_orders
+    WHERE service_center_id = p_service_center_id
+      AND status IN ('accepted', 'in_progress')
+      AND started_at <= p_visit_time
+      AND (completed_at IS NULL OR completed_at > p_visit_time);
+
+    IF v_busy_lifts >= v_total_lifts THEN
+        p_verdict := 'нельзя: нет свободных подъёмников на указанное время';
+        RAISE NOTICE '%', p_verdict;
+        RETURN;
+    END IF;
+
+    -- наличие активных мастеров нужной специализации
+    SELECT COUNT(*)
+    INTO v_total_mechanics
+    FROM autoservice.mechanics m
+    JOIN autoservice.category_specializations cs
+      ON cs.mechanic_specialization = m.specialization
+    WHERE m.service_center_id = p_service_center_id
+      AND m.is_active = TRUE
+      AND cs.service_category = p_service_category;
+
+    IF v_total_mechanics = 0 THEN
+        p_verdict := 'нельзя: нет активных мастеров нужной специализации';
+        RAISE NOTICE '%', p_verdict;
+        RETURN;
+    END IF;
+
+    -- дневной лимит заказов (меньше 8 на p_visit_time)
+    FOR v_mechanic_id IN
+        SELECT m.mechanic_id
+        FROM autoservice.mechanics m
+        JOIN autoservice.category_specializations cs
+          ON cs.mechanic_specialization = m.specialization
+        WHERE m.service_center_id = p_service_center_id
+          AND m.is_active = TRUE
+          AND cs.service_category = p_service_category
+    LOOP
+        SELECT COUNT(DISTINCT wos.work_order_id)
+        INTO v_orders_today
+        FROM autoservice.work_order_services wos
+        JOIN autoservice.work_orders wo ON wo.work_order_id = wos.work_order_id
+        WHERE wos.mechanic_id = v_mechanic_id
+          AND wo.started_at::DATE = p_visit_time::DATE;
+
+        IF v_orders_today < 8 THEN
+            v_free_mechanics := v_free_mechanics + 1;
+        END IF;
+    END LOOP;
+
+    IF v_free_mechanics = 0 THEN
+        p_verdict := 'нельзя: все подходящие мастера достигли лимита в 8 заказов на этот день';
+        RAISE NOTICE '%', p_verdict;
+        RETURN;
+    END IF;
+
+    -- наличие запчастей на складе
+    IF p_part_ids IS NOT NULL THEN
+        FOREACH v_part_id IN ARRAY p_part_ids
+        LOOP
+            SELECT quantity
+            INTO v_part_qty
+            FROM autoservice.service_center_inventory
+            WHERE service_center_id = p_service_center_id
+              AND part_id = v_part_id;
+
+            IF NOT FOUND OR v_part_qty < 1 THEN
+                p_verdict := 'нельзя: на складе нет запчасти (part_id = ' || v_part_id || ')';
+                RAISE NOTICE '%', p_verdict;
+                RETURN;
+            END IF;
+        END LOOP;
+    END IF;
+
+    p_verdict := 'можно принять';
+    RAISE NOTICE '%', p_verdict;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION autoservice.trg_fn_check_work_order()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_service_category autoservice.service_category;
+    v_verdict          TEXT;
+BEGIN
+    SELECT service_category
+    INTO v_service_category
+    FROM autoservice.appointments
+    WHERE appointment_id = NEW.appointment_id;
+
+    CALL autoservice.check_work_order_acceptance(
+        NEW.service_center_id,
+        v_service_category,
+        NEW.started_at,
+        NULL,
+        v_verdict
+    );
+
+    IF v_verdict LIKE 'нельзя%' THEN
+        RAISE EXCEPTION 'Создание заказа-наряда отклонено — %', v_verdict;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_check_work_order ON autoservice.work_orders;
+CREATE TRIGGER trg_check_work_order
+BEFORE INSERT ON autoservice.work_orders
+FOR EACH ROW
+EXECUTE FUNCTION autoservice.trg_fn_check_work_order();
+
+--пример
+-- INSERT INTO autoservice.work_orders (service_center_id, appointment_id, client_id, vehicle_id, mileage_at_visit, started_at, status)
+-- VALUES (6, 475, 1, 1, 50000, '2026-12-15 10:00+02', 'accepted');
+
 -- Процедура "Автоматическое напоминание о ТО". Процедура проверяет все автомобили клиентов и анализирует:
 --    - пробег с последнего ТО (если прошло более 10 000 км);
 --    - время с последнего ТО (если прошло более 6 месяцев);
@@ -5,28 +171,6 @@
    
 --    Процедура автоматически отправляет клиентам уведомления о необходимости планового ТО или контрольного осмотра по гарантии. 
 --    Вывести список клиентов и автомобилей, для которых отправлены напоминания.
-
--- Идемпотентное создание типа уведомлений
-DO $$
-BEGIN
-    CREATE TYPE autoservice.notification_type AS ENUM (
-        'maintenance_reminder', -- напоминание о плановом ТО
-        'warranty_inspection'   -- контрольный осмотр по гарантии
-    );
-EXCEPTION
-    WHEN duplicate_object THEN NULL;
-END;
-$$;
-
--- Таблица отправленных уведомлений и индексы
-CREATE TABLE IF NOT EXISTS autoservice.client_notifications (
-    notification_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    client_id         BIGINT                        NOT NULL REFERENCES autoservice.clients (client_id) ON DELETE CASCADE,
-    vehicle_id        BIGINT                        NOT NULL REFERENCES autoservice.vehicles (vehicle_id) ON DELETE CASCADE,
-    notification_type autoservice.notification_type NOT NULL,
-    message           TEXT                          NOT NULL,
-    sent_at           TIMESTAMPTZ                   NOT NULL DEFAULT NOW()
-);
 
 CREATE INDEX IF NOT EXISTS idx_notifications_client_sent
     ON autoservice.client_notifications (client_id, sent_at DESC);
