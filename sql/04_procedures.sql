@@ -160,9 +160,34 @@ BEFORE INSERT ON autoservice.work_orders
 FOR EACH ROW
 EXECUTE FUNCTION autoservice.trg_fn_check_work_order();
 
---пример
+-- примеры вызова процедуры check_work_order_acceptance:
+-- 1) базовый вызов без проверки запчастей
+-- CALL autoservice.check_work_order_acceptance(1, 'scheduled_maintenance', '2026-12-15 10:00+03');
+--
+-- 2) вызов с проверкой наличия запчастей на складе
+-- CALL autoservice.check_work_order_acceptance(1, 'engine_repair', '2026-12-15 14:00+03', ARRAY[1, 2, 3]::BIGINT[]);
+--
+-- 3) получение вердикта в переменную (PL/pgSQL)
+-- DO $$
+-- DECLARE
+--     v_verdict TEXT;
+-- BEGIN
+--     CALL autoservice.check_work_order_acceptance(1, 'diagnostics', NOW() + INTERVAL '1 day', NULL, v_verdict);
+--     RAISE NOTICE 'Результат проверки: %', v_verdict;
+-- END;
+-- $$;
+--
+-- 4) пример отказа (несуществующий центр)
+-- CALL autoservice.check_work_order_acceptance(999999, 'tire_service', NOW());
+
+-- примеры для триггера trg_check_work_order:
+-- 1) попытка создания заказа-наряда (при провале проверки выбросит EXCEPTION)
 -- INSERT INTO autoservice.work_orders (service_center_id, appointment_id, client_id, vehicle_id, mileage_at_visit, started_at, status)
 -- VALUES (6, 475, 1, 1, 50000, '2026-12-15 10:00+02', 'accepted');
+--
+-- 2) пример гарантированного срабатывания блокировки триггером (несуществующий центр / занятые подъёмники)
+-- INSERT INTO autoservice.work_orders (service_center_id, appointment_id, client_id, vehicle_id, mileage_at_visit, started_at, status)
+-- VALUES (999999, 475, 1, 1, 50000, '2026-12-15 10:00+03', 'accepted');
 
 -- Процедура "Автоматическое напоминание о ТО". Процедура проверяет все автомобили клиентов и анализирует:
 --    - пробег с последнего ТО (если прошло более 10 000 км);
