@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1722" height="1282" viewBox="0 0 1722 1282">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g transform="translate(0,0)">
+<path d="M 352 139.5 C 400 139.5, 422 174, 470 174" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="367" y="130.5" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="454" y="165" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 136 253 C 136 301, 196 297, 196 345" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="136,239 131.5,246 136,253 140.5,246" fill="#334155"/>
+<text x="150" y="267" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="210" y="333" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 196 615 C 196 567, 196 569, 196 521" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="210" y="604" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="210" y="541" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1100 239 C 1100 287, 1076 287, 1076 335" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1114" y="258" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="1090" y="323" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 196 239 C 196 379, 586 255, 586 395" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="210" y="258" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="600" y="383" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1004 239 C 1004 365.56953819936297, 666 268.43046180063703, 666 395" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1018" y="258" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="680" y="383" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 920 457.5 C 870.6308435244118 457.5, 831.3691564755882 502.66666666666663, 782 502.66666666666663" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="905" y="448.5" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="798" y="493.66666666666663" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1370 427.3333333333333 C 1230 427.3333333333333, 922 578.3333333333333, 782 578.3333333333333" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1355" y="418.3333333333333" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..1</text>
+<text x="798" y="569.3333333333333" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 256 239 C 256 379, 554 645, 554 785" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="270" y="258" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="568" y="773" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1052 239 C 1052 379, 650 645, 650 785" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1066" y="258" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="664" y="773" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1076 580 C 1076 720, 698 645, 698 785" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1090" y="599" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="712" y="773" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 626 686 C 626 734, 602 737, 602 785" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="640" y="705" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..1</text>
+<text x="616" y="773" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..1</text>
+<path d="M 796 892.6666666666666 C 851.4055127622192 892.6666666666666, 864.5944872377808 806, 920 806" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="782,892.6666666666666 789,897.1666666666666 796,892.6666666666666 789,888.1666666666666" fill="#334155"/>
+<text x="806" y="883.6666666666666" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="904" y="797" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1370 487.66666666666663 C 1260.285313279377 487.66666666666663, 1341.714686720623 779.36, 1232 779.36" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1355" y="478.66666666666663" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="1248" y="770.36" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 586 308 C 586 448, 1076 555, 1076 695" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="600" y="327" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..1</text>
+<text x="1090" y="683" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1246 832.6400000000001 C 1294 832.6400000000001, 1322 817.5, 1370 817.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="1232,832.6400000000001 1239,837.1400000000001 1246,832.6400000000001 1239,828.1400000000001" fill="#334155"/>
+<text x="1256" y="823.6400000000001" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="1354" y="808.5" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..1</text>
+<path d="M 456 930.5 C 408 930.5, 400 981.5, 352 981.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="470,930.5 463,926 456,930.5 463,935" fill="#334155"/>
+<text x="446" y="921.5" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="368" y="972.5" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 196 791 C 196 839, 196 857, 196 905" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="210" y="810" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="210" y="893" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 796 968.3333333333333 C 868.5280206387696 968.3333333333333, 847.4719793612304 1131, 920 1131" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="782,968.3333333333333 789,972.8333333333333 796,968.3333333333333 789,963.8333333333333" fill="#334155"/>
+<text x="806" y="959.3333333333333" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="904" y="1122" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 666 308 C 666 448, 1036 880, 1036 1020" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="680" y="327" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="1050" y="1008" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<path d="M 1148 239 C 1148 379, 1116 880, 1116 1020" fill="none" stroke="#64748b" stroke-width="1.3"/>
+<text x="1162" y="258" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">1</text>
+<text x="1130" y="1008" font-size="10.5" font-weight="600" font-family="Menlo,Consolas,monospace" text-anchor="middle" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">0..*</text>
+<g transform="translate(40,40)">
+<rect x="0" y="0" width="312" height="186" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#eff6ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#2563eb"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">service_centers</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] service_center_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">name</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(150)</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ1] city</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(100)</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ1] address</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(255)</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">lifts_count</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">SMALLINT</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">specialization</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">center_specialization</text>
+</g>
+<g transform="translate(40,345)">
+<rect x="0" y="0" width="312" height="164" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#fffbeb"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#d97706"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">service_center_inventory</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK,FK] service_center_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK,FK] part_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">quantity</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">min_stock_level</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">updated_at</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+</g>
+<g transform="translate(40,615)">
+<rect x="0" y="0" width="312" height="164" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#fffbeb"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#d97706"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">parts</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] part_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ] sku</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(64)</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">name</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(200)</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">manufacturer</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(120)</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">unit_price</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(10,2)</text>
+</g>
+<g transform="translate(40,905)">
+<rect x="0" y="0" width="312" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#fffbeb"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#d97706"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">work_order_parts</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK,FK] work_order_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK,FK] part_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">quantity</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">unit_price_at_use</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(10,2)</text>
+</g>
+<g transform="translate(470,40)">
+<rect x="0" y="0" width="312" height="252" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#eff6ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#2563eb"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">mechanics</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] mechanic_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] service_center_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">first_name</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(100)</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">last_name</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(100)</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">specialization</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">mechanic_specialization</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">grade</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">SMALLINT</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">hourly_rate</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(10,2)</text>
+<text x="12" y="216" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">rating</text>
+<text x="300" y="216" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(3,2)</text>
+<text x="12" y="238" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">is_active</text>
+<text x="300" y="238" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BOOLEAN</text>
+</g>
+<g transform="translate(470,395)">
+<rect x="0" y="0" width="312" height="274" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#f5f3ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#7c3aed"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">appointments</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] appointment_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] service_center_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] client_id</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] vehicle_id</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">service_category</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">service_category</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK,NULL] service_id</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">scheduled_at</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+<text x="12" y="216" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">status</text>
+<text x="300" y="216" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">appointment_status</text>
+<text x="12" y="238" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] notes</text>
+<text x="300" y="238" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="12" y="260" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">created_at</text>
+<text x="300" y="260" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+</g>
+<g transform="translate(470,785)">
+<rect x="0" y="0" width="312" height="274" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#f5f3ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#7c3aed"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">work_orders</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] work_order_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] service_center_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] client_id</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] vehicle_id</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK,UQ,NULL] appointment_id</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">mileage_at_visit</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">started_at</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+<text x="12" y="216" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] completed_at</text>
+<text x="300" y="216" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+<text x="12" y="238" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">status</text>
+<text x="300" y="238" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">work_order_status</text>
+<text x="12" y="260" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">total_cost</text>
+<text x="300" y="260" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(12,2)</text>
+</g>
+<g transform="translate(920,40)">
+<rect x="0" y="0" width="312" height="186" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#ecfdf5"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#059669"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">clients</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] client_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">first_name</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(100)</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">last_name</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(100)</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ] phone</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(20)</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ,NULL] email</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(255)</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">created_at</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+</g>
+<g transform="translate(920,335)">
+<rect x="0" y="0" width="312" height="230" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#ecfdf5"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#059669"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">vehicles</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] vehicle_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] client_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ] vin</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">CHAR(17)</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">make</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(60)</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">model</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(80)</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">manufacture_year</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">SMALLINT</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">mileage_km</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="216" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">engine_type</text>
+<text x="300" y="216" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">engine_type</text>
+</g>
+<g transform="translate(920,695)">
+<rect x="0" y="0" width="312" height="208" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#f5f3ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#7c3aed"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">work_order_services</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] work_order_service_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] work_order_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] service_id</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK,NULL] mechanic_id</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">agreed_price</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(10,2)</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] actual_hours</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(5,2)</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] completed_at</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+</g>
+<g transform="translate(920,1020)">
+<rect x="0" y="0" width="312" height="208" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#f5f3ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#7c3aed"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">mechanic_reviews</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] review_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK,UQ1] work_order_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK,UQ1] mechanic_id</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK] client_id</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">score</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">SMALLINT</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] comment</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">created_at</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TIMESTAMPTZ</text>
+</g>
+<g transform="translate(1370,335)">
+<rect x="0" y="0" width="312" height="230" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#eff6ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#2563eb"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">services</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] service_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ1] category</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">service_category</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[UQ1] name</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">VARCHAR(200)</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] description</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">TEXT</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">base_price</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(10,2)</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">standard_hours</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">NUMERIC(5,2)</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] default_warranty_months</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">SMALLINT</text>
+<text x="12" y="216" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] default_warranty_km</text>
+<text x="300" y="216" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+</g>
+<g transform="translate(1370,695)">
+<rect x="0" y="0" width="312" height="230" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M 0 8 Q 0 0 8 0 L 304 0 Q 312 0 312 8 L 312 44 L 0 44 Z" fill="#f5f3ff"/>
+<rect x="0" y="0" width="312" height="4" rx="2" fill="#7c3aed"/>
+<line x1="0" y1="44" x2="312" y2="44" stroke="#cbd5e1" stroke-width="1"/>
+<text x="12" y="18" font-size="10" font-family="sans-serif" fill="#64748b">&laquo;entity&raquo;</text>
+<text x="12" y="34" font-size="13" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0f172a">warranties</text>
+<text x="12" y="62" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#1e293b">[PK] warranty_id</text>
+<text x="300" y="62" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="84" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[FK,UQ] work_order_service_id</text>
+<text x="300" y="84" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">BIGINT</text>
+<text x="12" y="106" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">start_date</text>
+<text x="300" y="106" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">DATE</text>
+<text x="12" y="128" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] warranty_months</text>
+<text x="300" y="128" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">SMALLINT</text>
+<text x="12" y="150" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] expires_at</text>
+<text x="300" y="150" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">DATE</text>
+<text x="12" y="172" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">start_mileage_km</text>
+<text x="300" y="172" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="194" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[NULL] warranty_mileage_km</text>
+<text x="300" y="194" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+<text x="12" y="216" font-size="11" font-weight="400" font-family="Menlo,Consolas,monospace" fill="#1e293b">[GEN] expires_at_mileage_km</text>
+<text x="300" y="216" font-size="10" font-family="Menlo,Consolas,monospace" text-anchor="end" fill="#64748b">INTEGER</text>
+</g>
+</g></svg>
